@@ -1,8 +1,4 @@
-<p align="center"><a href="https://quotum.org"><img src="https://raw.githubusercontent.com/qvotvm/.github/main/profile/banner.png" alt="quotum.org banner: a hundred seats on the Venice API, paid for by trading tax" width="100%"></a></p>
-
 <p align="center">
-<a href="https://quotum.org/seat"><img alt="seats held" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fquotum.org%2Fapi%2Fusage.json&query=%24.days%5B-1%3A%5D.live&label=seats%20held&suffix=%20of%20100&color=180b51&style=flat-square"></a>
-<a href="https://quotum.org/usage"><img alt="seats that spent since the last bell" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fquotum.org%2Fapi%2Fusage.json&query=%24.days%5B-1%3A%5D.active&label=spending%20since%20the%20last%20bell&suffix=%20seats&color=4b3bb0&style=flat-square"></a>
 <a href="https://quotum.org/usage"><img alt="bells rung" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fquotum.org%2Fbells.json&query=%24.latestCompleted&label=bells%20rung&color=180b51&style=flat-square"></a>
 <a href="https://x.com/quotumorg"><img alt="X @quotumorg" src="https://img.shields.io/badge/X-%40quotumorg-0b0b0b?style=flat-square&logo=x&logoColor=white"></a>
 <a href="https://quotum.org/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-quotum-4b3bb0?style=flat-square&logo=discord&logoColor=white"></a>
