@@ -10,7 +10,19 @@
 
 # quotum
 
-a hundred seats for private and anonymized models via the Venice API, paid for by the trading tax of the QUOTUM token on Robinhood Chain. a seat is taken by staking QUOTUM and carries a daily dollar cap. at the 20:00 UTC bell the unspent allowance funds an attempt to buy and burn QUOTUM, when the price guard allows. every bell is a public transaction. the rules are at [quotum.org/docs](https://quotum.org/docs).
+one key for inference. an OpenAI-compatible API on Robinhood Chain: frontier models through Venice and Officina models on GPUs we run, on one key. seats are paid by the trading tax of the QUOTUM token, and what they leave unspent buys and burns QUOTUM at the 20:00 UTC bell.
+
+```
+base_url = https://api.quotum.org/v1
+```
+
+## three ways in
+
+- **pay-as-you-go**: request an API key at [quotum.org](https://quotum.org), top up in USDG on Robinhood Chain, pay the listed model price per call. each call returns a billing id you can read back or export as CSV. any wallet can sign in.
+- **seat**: stake QUOTUM at [quotum.org/seat](https://quotum.org/seat) for a seat key. seats get free tokens every day, inside the daily limit. leaving returns the stake.
+- **x402**: an agent pays for a single call with one USDG payment, no key to hold, settled by our facilitator on Robinhood Chain.
+
+keep the SDK you already use and change `base_url`. agents read [quotum.org/llms.txt](https://quotum.org/llms.txt) and wire the key themselves. models and prices: [quotum.org/models](https://quotum.org/models). docs: [quotum.org/docs](https://quotum.org/docs).
 
 ## the bell
 
@@ -19,21 +31,16 @@ a hundred seats for private and anonymized models via the Venice API, paid for b
   <img alt="inference spent and QUOTUM burned, per bell" src="https://raw.githubusercontent.com/qvotvm/.github/main/profile/bells-light.svg" width="100%">
 </picture>
 
-through bell 47 (11 Nov 2026) · 143,101,586 QUOTUM bought and burned, 14.31% of launch supply · $1,121.89 of seat inference · bells 4 and 45 burned nothing. the chart is redrawn from [quotum.org/api/usage.json](https://quotum.org/api/usage.json) after each bell, and each bell's transaction is on [quotum.org/usage](https://quotum.org/usage).
+each bell is a public transaction. the chart is redrawn from [quotum.org/api/usage.json](https://quotum.org/api/usage.json) after each bell. tokens, requests and burns per session: [quotum.org/stats](https://quotum.org/stats).
 
-## use a seat
+## in Hermes Agent
 
-- [quotum.org/seat](https://quotum.org/seat): take or leave a seat. leaving returns the stake and closes the seat.
-- [hermes-quotum](https://github.com/qvotvm/hermes-quotum): your seat as a model provider in Hermes Agent, within the seat's cap. `hermes plugins install qvotvm/hermes-quotum --enable`, then `hermes usage` shows cap, spend, what is left and the time to the bell.
-- [t.me/qvotvm](https://t.me/qvotvm): the bell card after every bell.
-
-## pay as you go
-
-no seat needed: a prepaid USDG project balance on Robinhood Chain, spent through an OpenAI-compatible endpoint with revocable project access, model and daily limits. a pilot, by invite or by holding at least 0.1% of QUOTUM supply. check the intake status at [quotum.org/docs#payg](https://quotum.org/docs#payg) before funding.
+- [hermes-quotum](https://github.com/qvotvm/hermes-quotum): your quotum key as a model provider. `hermes plugins install quotum`, then `hermes usage` shows the limit, spend and the time to the bell.
+- [t.me/qvotvm](https://t.me/qvotvm): the bell card after each bell.
 
 ## vote
 
-QUOTUM holders vote on proposals at [quotum.org/governance](https://quotum.org/governance). a ballot is a signed message, not a transaction. receipts are copied to [qip-1-receipts](https://github.com/qvotvm/qip-1-receipts). votes happen only on quotum.org.
+QUOTUM holders vote on proposals at [quotum.org/governance](https://quotum.org/governance). a ballot is a signed message, not a transaction. receipts are copied to [qip-1-receipts](https://github.com/qvotvm/qip-1-receipts). votes happen on quotum.org.
 
 ## also from quotum
 
