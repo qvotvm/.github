@@ -1,47 +1,78 @@
-<p align="center">
-<a href="https://quotum.org/stats"><img alt="bells rung" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fquotum.org%2Fbells.json&query=%24.latestCompleted&label=bells%20rung&color=180b51&style=flat-square"></a>
-<a href="https://x.com/quotumorg"><img alt="X @quotumorg" src="https://img.shields.io/badge/X-%40quotumorg-0b0b0b?style=flat-square&logo=x&logoColor=white"></a>
-<a href="https://quotum.org/discord"><img alt="Discord" src="https://img.shields.io/badge/Discord-quotum-4b3bb0?style=flat-square&logo=discord&logoColor=white"></a>
-</p>
+<a href="https://quotum.org"><picture><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/qvotvm/.github/main/profile/banner-phone.png"><img src="https://raw.githubusercontent.com/qvotvm/.github/main/profile/banner.png" alt="quotum: one key for inference" width="100%"></picture></a>
 
-# quotum
+**quotum is one API key for 400+ models:** text, images, video, audio and embeddings, in the OpenAI format. open models run on GPUs we host, and a sign-in brings free tokens for them. Claude, GPT, Gemini, Grok, Kimi and hundreds more come through Venice at a listed price.
 
-one key for inference. an OpenAI-compatible API on Robinhood Chain: frontier models through Venice and Officina models on GPUs we run, on one key. seats are paid by the trading tax of the QUOTUM token, and what they leave unspent buys and burns QUOTUM at the 20:00 UTC bell.
+[get a key](https://app.quotum.org/keys) · [docs](https://quotum.org/docs) · [models and prices](https://quotum.org/models) · [chat in the browser](https://app.quotum.org/chat)
 
+## first call
+
+[sign in](https://app.quotum.org/keys) with GitHub, Google, Discord, email or a wallet and press **Make a key**. no card needed, this call runs on free tokens.
+
+```sh
+export QUOTUM_API_KEY="your key"
+
+curl \
+  https://api.quotum.org/v1/chat/completions \
+  -H "Authorization: Bearer $QUOTUM_API_KEY" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "officina-deepseek-v4-1-flash-1214-uncensored",
+    "messages": [{
+      "role": "user",
+      "content": "write one line about rain"
+    }]
+  }'
 ```
-base_url = https://api.quotum.org/v1
+
+on an OpenAI SDK set `base_url` to `https://api.quotum.org/v1` and retries to 0, and send a new `Idempotency-Key` with each request. python and node examples: [quickstart](https://quotum.org/docs/quickstart).
+
+## in your coding agent
+
+[llm-key](https://github.com/quotumorg/llm-key) runs Claude Code and Codex on DeepSeek V4.1 Flash or another model we host, and adds quotum to OpenCode and Hermes Agent.
+
+```sh
+# Claude Code or Codex, for this session
+npx llm-key claude
+npx llm-key codex
+
+# OpenCode and Hermes Agent, to stay
+npx llm-key
 ```
 
-## three ways in
+your Claude Code and Codex login and settings stay as they are. [setup, limits and undo](https://quotum.org/docs/agents)
 
-- **pay-as-you-go**: request an API key at [quotum.org](https://quotum.org), top up in USDG on Robinhood Chain, pay the listed model price per call. each call returns a billing id you can read back or export as CSV. any wallet can sign in.
-- **seat**: stake QUOTUM at [quotum.org/seat](https://quotum.org/seat) for a seat key. seats get free tokens every day, inside the daily limit. leaving returns the stake.
-- **x402**: an agent pays for a single call with one USDG payment, no key to hold, settled by our facilitator on Robinhood Chain.
+## models we host
 
-keep the SDK you already use and change `base_url`. agents read [quotum.org/llms.txt](https://quotum.org/llms.txt) and wire the key themselves. models and prices: [quotum.org/models](https://quotum.org/models). docs: [quotum.org/docs](https://quotum.org/docs).
+- **DeepSeek V4.1 Flash 1214 Uncensored**, 256K context<br>`officina-deepseek-v4-1-flash-1214-uncensored`
+- **Qwen 4 35B A3B Uncensored**, 128K context<br>`officina-qwen4-35b-a3b-uncensored`
+- **Inkling 2 Mini Uncensored**, 85K context<br>`officina-inkling-2-mini-uncensored`
 
-## the bell
+these are open models, changed to refuse less. we do not save your prompts or the replies: [what we keep](https://quotum.org/docs/models#keep). to run one yourself, take [Cottus](https://huggingface.co/quotumorg/Cottus-DeepSeek-V4.1-Flash-1214-Uncensored-GGUF), our GGUF build of the same DeepSeek.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qvotvm/.github/main/profile/bells-dark.svg">
-  <img alt="inference spent and QUOTUM burned, per bell" src="https://raw.githubusercontent.com/qvotvm/.github/main/profile/bells-light.svg" width="100%">
-</picture>
+## in the browser
 
-each bell is a public transaction. the chart is redrawn from [quotum.org/api/usage.json](https://quotum.org/api/usage.json) after each bell. tokens, requests and burns per session: [quotum.org/stats](https://quotum.org/stats).
+[app.quotum.org](https://app.quotum.org) runs on the account, free tokens and balance of your key.
 
-## in Hermes Agent
+- [chat](https://app.quotum.org/chat): text, pictures, video, voice and music. the first question needs no account.
+- [studio](https://quotum.org/studio): paste a link to your site, get a launch film of 7 to 10 seconds.
+- [swarm](https://app.quotum.org/swarm): two to five members, each a model we host, work on one question, then one sums up. early access.
 
-- [hermes-quotum](https://github.com/qvotvm/hermes-quotum): your quotum key as a model provider. `hermes plugins install quotum`, then `hermes usage` shows the limit, spend and the time to the bell.
-- [t.me/qvotvm](https://t.me/qvotvm): the bell card after each bell.
+## what it costs
 
-## vote
+- **free**: tokens for the models we host when you sign in, no card. [how many](https://quotum.org/docs/free)
+- **pay as you go**: each call at its listed price, any model. top up by card from $5. [how it works](https://quotum.org/docs/pay-as-you-go)
+- **plans**: more DeepSeek tokens a day from $6 a month. from $20, all the models we host and credit for the rest. [compare](https://quotum.org/docs/plans)
 
-QUOTUM holders vote on proposals at [quotum.org/governance](https://quotum.org/governance). a ballot is a signed message, not a transaction. receipts are copied to [qip-1-receipts](https://github.com/qvotvm/qip-1-receipts). votes happen on quotum.org.
+on Robinhood Chain you can also top up in USDG or take a [seat](https://quotum.org/docs/seat).
 
-## also from quotum
+## open source
 
-- [quotumorg](https://github.com/quotumorg): the x402 facilitator on Robinhood Chain and the Hermes Agent plugins rh-preflight (with HEY Research Lab), precedent-log and exfilbar.
-- [hermes-team-kit](https://github.com/qvotvm/hermes-team-kit): a Hermes Agent team that can't approve its own work. a Telegram gate no model reads, a spend breaker and a daily ledger.
-- [copperplate](https://github.com/qvotvm/copperplate): an agent skill for Claude Code, Codex and Hermes that engraves a fictional share certificate for a company you describe in one line.
+- [llm-key](https://github.com/quotumorg/llm-key): one command for Claude Code, Codex, OpenCode and Hermes Agent.
+- [hermes-quotum](https://github.com/qvotvm/hermes-quotum): a Hermes Agent plugin for seat and project keys. with any other key run `npx llm-key`.
+- [hermes-team-kit](https://github.com/qvotvm/hermes-team-kit): a Hermes Agent team that can't approve its own work.
+- [exfilbar](https://github.com/quotumorg/exfilbar): blocks uploads a Hermes agent sends off the routes you allow.
+- [precedent-log](https://github.com/quotumorg/precedent-log): answer an agent's question once, later workers reuse the ruling.
+- [copperplate](https://github.com/qvotvm/copperplate): a skill that turns one line into an engraving, for Claude Code, Codex and Hermes Agent.
 
-<p align="center"><sub><a href="https://quotum.org">quotum.org</a> · <a href="https://quotum.org/docs">docs</a> · <a href="https://x.com/quotumorg">X</a> · <a href="https://quotum.org/discord">Discord</a> · <a href="https://t.me/qvotvm">Telegram</a> · issues go to each repo</sub></p>
+<p align="center"><sub><a href="https://quotum.org/llms.txt">llms.txt for agents</a> · <a href="https://quotum.org/status">status</a> · <a href="https://quotum.org/discord">Discord</a> · <a href="https://x.com/quotumorg">X</a> · <a href="https://huggingface.co/quotumorg">Hugging Face</a> · issues go to each repo</sub></p>
